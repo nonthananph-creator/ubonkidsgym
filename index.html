@@ -2,24 +2,36 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ubon Kids Gym (อุบล คิดส์ ยิม)</title>
 <meta name="description" content="Ubon Kids Gym — ยิมพัฒนาการเคลื่อนไหวเด็ก ศูนย์การค้าอุบลสแควร์ อุบลราชธานี">
 <meta property="og:title" content="Ubon Kids Gym (อุบล คิดส์ ยิม)">
-<meta property="og:description" content="ยิมพัฒนาการเคลื่อนไหวเด็ก 1–12 ปี · จองคลาสทดลองออนไลน์">
+<meta property="og:description" content="ยิมพัฒนาการเคลื่อนไหวเด็ก · จองคลาสทดลองออนไลน์">
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<script>
-  // ลิงก์เว็บแอป (แก้บรรทัดนี้บรรทัดเดียวเมื่อ Deploy ใหม่แล้วได้ URL ใหม่)
-  var APP = 'https://script.google.com/a/macros/umt.ac.th/s/AKfycbz4oTpnvdcbnpOKVhDgQiu-BC2A7gZbfQYUdoIo4ewAk969i3NusAzlxbaTuQrdnew/exec';
-  var DEFAULT_HASH = '#staff/promotion';
-  // ถ้าผู้ใช้พิมพ์ต่อท้าย เช่น .../ubonkidsgym/#home หรือ ?ref=CODE จะส่งต่อให้ด้วย
-  var target = APP + (location.search || '') + (location.hash || DEFAULT_HASH);
-  location.replace(target);
-</script>
-<noscript><meta http-equiv="refresh" content="0; url=https://script.google.com/a/macros/umt.ac.th/s/AKfycbz4oTpnvdcbnpOKVhDgQiu-BC2A7gZbfQYUdoIo4ewAk969i3NusAzlxbaTuQrdnew/exec#staff/promotion"></noscript>
-<style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;background:#F5F9FF;color:#1B2A4A;text-align:center}a{color:#2B7DE9}</style>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #fff; }
+  #app { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; border: 0; display: block; }
+  #fallback { position: fixed; inset: 0; display: none; place-items: center; font-family: system-ui, sans-serif; text-align: center; color: #1B2A4A; background: #F5F9FF; }
+  #fallback a { color: #2B7DE9; }
+</style>
 </head>
 <body>
-<p>กำลังเปิด Ubon Kids Gym…<br><a href="https://script.google.com/a/macros/umt.ac.th/s/AKfycbz4oTpnvdcbnpOKVhDgQiu-BC2A7gZbfQYUdoIo4ewAk969i3NusAzlxbaTuQrdnew/exec#staff/promotion">แตะที่นี่ถ้าหน้าไม่เปิดเอง</a></p>
+<!--
+  ฝังเว็บแอปไว้ในหน้านี้ เพื่อให้ไม่มีแถบ "แอปพลิเคชันนี้สร้างโดยผู้ใช้ Google Apps Script"
+  เปลี่ยนเว็บแอป: แก้ APP บรรทัดเดียว · เปลี่ยนหน้าเริ่มต้นเมื่อไม่ได้ต่อท้ายลิงก์: แก้ DEFAULT_HASH
+-->
+<iframe id="app" title="Ubon Kids Gym" allow="clipboard-write; camera; geolocation; fullscreen" allowfullscreen></iframe>
+<div id="fallback"><p>เปิดหน้าไม่สำเร็จ<br><a id="direct" href="#">แตะที่นี่เพื่อเปิด Ubon Kids Gym</a></p></div>
+<script>
+  var APP = 'https://script.google.com/a/macros/umt.ac.th/s/AKfycbz4oTpnvdcbnpOKVhDgQiu-BC2A7gZbfQYUdoIo4ewAk969i3NusAzlxbaTuQrdnew/exec';
+  var DEFAULT_HASH = '#staff/promotion';
+  var target = APP + (location.search || '') + (location.hash || DEFAULT_HASH);
+  document.getElementById('app').src = target;
+  document.getElementById('direct').href = target;
+  // ถ้าบราวเซอร์บล็อกการฝัง (noscript/ปิด iframe) ให้แสดงลิงก์เปิดตรง
+  if (!('HTMLIFrameElement' in window)) { document.getElementById('fallback').style.display = 'grid'; }
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://script.google.com/a/macros/umt.ac.th/s/AKfycbz4oTpnvdcbnpOKVhDgQiu-BC2A7gZbfQYUdoIo4ewAk969i3NusAzlxbaTuQrdnew/exec#staff/promotion"></noscript>
 </body>
 </html>
